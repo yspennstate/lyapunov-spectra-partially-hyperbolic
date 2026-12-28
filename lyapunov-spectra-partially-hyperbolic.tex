@@ -1,0 +1,540 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.0in,textheight=8.7in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{amssymb,mathtools,booktabs,array,longtable,microtype}
+\usepackage[hidelinks,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Prescribing Lyapunov spectra in partially hyperbolic isotopy classes},pdfauthor={Joshua Paik and Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{m}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\pH}{\mathcal P}
+\newcommand{\topent}{h_{\mathrm{top}}}
+\newcommand{\cs}{\mathrm{cs}}
+\newcommand{\cu}{\mathrm{cu}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\loc}[1]{\hyperref[#1]{p.~\pageref*{#1}}}
+\newcommand{\sect}[1]{\hyperref[#1]{\S\ref*{#1}}}
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title[Prescribing Lyapunov spectra]{Prescribing Lyapunov spectra in partially hyperbolic isotopy classes}
+\author[J. Paik]{Joshua Paik}
+\author[Y. Shmalo]{Yitzchak Shmalo}
+\date{December 2026}
+\thanks{Yitzchak Shmalo: Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\makeatletter
+\def\@settitle{\begin{center}\large\bfseries\@title\end{center}}
+\def\@setauthors{\begin{center}
+\textsc{Joshua Paik}\\[2pt]
+{\small Independent researcher}\\[9pt]
+\textsc{Yitzchak Shmalo}
+\end{center}}
+\makeatother
+\begin{document}
+\begin{abstract}
+On the unit tangent bundle of a closed oriented hyperbolic surface, each isotopy class admitting partial hyperbolicity realizes every strictly decreasing triple of sum zero as the volume Lyapunov spectrum of a smooth partially hyperbolic Kolmogorov diffeomorphism. One may require two hyperbolic sets of opposite stable indices, each of arbitrarily large entropy. The same prescription holds in the smooth conservative partially hyperbolic classes of closed oriented hyperbolic three-manifolds. In pseudo-Anosov surface classes the middle exponent can vanish although the center line admits neither a tangent foliation nor a measurable invariant norm. The points admitting several complete center curves form a set of Hausdorff dimension two.
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+
+\section{The prescription problem}\label{sec:intro}
+
+Can a zero Lyapunov direction fail to fit into a foliation even when it extends to a H\"older continuous line field on the whole manifold? The first author posed this question. In the examples below the answer is yes, for every prescribed positive value of the volume entropy. Almost every point lies on just one complete center curve. Nevertheless, no continuous choice of leaves is possible.
+
+The construction addresses a second question. Bochi, Katok and Rodriguez Hertz \cite[Conjecture 1.2]{BKRH} asked whether every decreasing list of sum zero is the volume spectrum of a smooth ergodic map in every prescribed conservative component. They proved a strict majorization theorem for Anosov maps with a dominated splitting into lines. We obtain the entire simple spectrum range in the classes specified below, including triples with a zero entry.
+
+\begin{definition}\label{def:class}
+\leavevmode\phantomsection\label{n:M}Let $M$ be a closed connected smooth three-manifold with a smooth probability volume $m$. \leavevmode\phantomsection\label{n:P}Write $\pH_m(M)$ for its $C^\infty$ volume-preserving partially hyperbolic diffeomorphisms with three nonzero bundles. We use pointwise partial hyperbolicity, allowing a uniform iterate in the inequalities. \leavevmode\phantomsection\label{n:E}Write the bundles in decreasing order as $E^u,E^c,E^s$. \leavevmode\phantomsection\label{n:S}Set
+\begin{equation}\label{eq:chamber}
+ \spec=\{\xi\in\R^3:\ \xi_1>\xi_2>\xi_3,\quad \xi_1+\xi_2+\xi_3=0\}.
+\end{equation}
+\leavevmode\phantomsection\label{n:lam}For an ergodic $f\in\pH_m(M)$, $\lambda(f)$ denotes the ordered triple of Lyapunov exponents for $m$. \leavevmode\phantomsection\label{n:Ksys}A Kolmogorov system ($K$-system) has trivial Pinsker $\sigma$-algebra. We take logarithms to base $e$.
+\end{definition}
+
+\begin{theorem}\label{th:main}
+\leavevmode\phantomsection\label{n:Surf}Let $S$ be a closed oriented surface of genus at least two, and put $M=T^1S$. In each isotopy class containing a partially hyperbolic diffeomorphism there is a path component of $\pH_m(M)$ in which every $\xi\in\spec$ occurs as $\lambda(f)$. The realizing maps are accessible $K$-systems.
+
+\leavevmode\phantomsection\label{n:Kpm}For every $H>0$ the same $f$ can be chosen with disjoint compact invariant hyperbolic sets $K_+$ and $K_-$ of stable dimensions one and two, respectively, such that
+\begin{equation}\label{eq:sets}
+ \topent(f|K_\pm)>H,\qquad
+ \pm\int\log\norm{Df|E^c}\,d\nu>H
+ \quad\text{for every invariant probability $\nu$ on $K_\pm$.}
+\end{equation}
+\end{theorem}
+
+In words, the three exponents of volume can be any strictly decreasing numbers with sum zero, and in each admissible isotopy class one connected family of maps realizes all of them.
+
+The description of all admissible isotopy classes in Theorem~\ref{th:main} uses Hammerlindl and Potrie \cite[Corollary 1.4]{HP}. For the normalized derivative of \emph{any} surface mapping class and its conjugates, the proof is direct and independent of that classification. The inequalities defining $\spec$ are necessary under partial hyperbolicity and volume preservation. We leave the unrestricted conjecture, including repeated entries, open.
+
+\begin{theorem}\label{th:other}
+On an oriented closed hyperbolic three-manifold, every smooth isotopy class meeting $\pH_m(M)$ realizes all of $\spec$ with the $K$-property and \eqref{eq:sets}. On any closed oriented three-manifold with non-virtually-solvable fundamental group carrying a smooth volume-preserving Anosov flow, the same assertion holds in the identity class.
+\end{theorem}
+
+\begin{theorem}\label{th:branch}
+\leavevmode\phantomsection\label{n:C1}Suppose $f\in\pH_m(T^1S)$ induces a pseudo-Anosov mapping class on $S$. No foliation with $C^1$ leaves is tangent to $E^c$, even without an invariance requirement. The set of points with more than one complete center curve is covered by countably many $C^1$ surface patches and contains a relatively open patch of a $C^1$ surface. In particular it is null, meagre and of Hausdorff dimension two.
+\end{theorem}
+
+\begin{example}\label{ex:zero}
+\leavevmode\phantomsection\label{n:ex}Fix such a class and take $\xi=(a,0,-a)$, with $a>0$. The entropy formula of Pesin \cite{Pesin} gives $h_m(f)=a$. The H\"older line $E^c$ equals the full zero-exponent space almost everywhere. By Theorem~\ref{th:branch} there is no tangent foliation. By Corollary~\ref{cor:norm} there is no measurable invariant norm on this line for the examples satisfying \eqref{eq:sets}. One can take $a=10^{-3}$ and $H=100$ on the same manifold in the same class.
+\end{example}
+
+The key point is the order in which one prescribes the data. Two partial sums of the exponents can be decreased independently on a tower. Its base can avoid any prescribed compact null set. We first make the center expand on average, retain a hyperbolic set, then make it contract on average and retain a second set. A final deformation gives the desired spectrum while leaving the dynamics near both sets unchanged. The ergodicity needed at each step follows from the geometry of the component.
+
+The proof rests on work of others at three points. The local perturbations and the two-parameter argument follow Bochi, Katok and Rodriguez Hertz \cite{BKRH}. The maps with large exponents are the examples of Bonatti, Gogolev, Hammerlindl and Potrie \cite{BGHP}, which Barthelm\'e, Fenley and Potrie \cite{BFP} showed to be collapsed Anosov flows. Ergodicity and the facts on the center curves come from Fenley and Potrie \cite{FPaccess,FPhyp,FPpseudo}, and the absence of dynamical coherence from Barthelm\'e, Fenley, Frankel and Potrie \cite{BFFP}.
+
+The paper is organized as follows. Section~\ref{sec:deform} states a relative deformation theorem and reduces it to one uniform step, which Section~\ref{sec:step} proves with two local rotations placed on a tower. Section~\ref{sec:classes} finds components containing maps with large exponents. Section~\ref{sec:sets} adds the two hyperbolic sets and shows that the center line carries no measurable invariant norm. Section~\ref{sec:branch} proves Theorem~\ref{th:branch} and shows that an ergodic measure whose entropy exceeds the size of its center exponent gives no mass to the points with several center curves. Section~\ref{sec:end} lists open problems.
+
+\section{A relative deformation theorem}\label{sec:deform}
+
+The argument in this section adapts the damping perturbations of Bochi, Katok and Rodriguez Hertz \cite[\S\S3--6]{BKRH}. They explicitly anticipated passage through a zero exponent in \cite[\S1.7.1(a)]{BKRH}. Their Proposition 2.1 assumes Anosov dynamics. We give the argument needed with only two adjacent gaps, and with a prescribed region on which to keep the map unchanged.
+
+\begin{definition}\label{def:dom}
+\leavevmode\phantomsection\label{n:Ei}A splitting $TM=E_1\oplus E_2\oplus E_3$ into continuous invariant lines is dominated in decreasing order if, for some $n_0\ge1$ and $\theta<1$,
+\[
+ \norm{Df^{n_0}|E_{i+1}(x)}\le\theta\norm{Df^{n_0}|E_i(x)}
+ \qquad(i=1,2,\ x\in M).
+\]
+\leavevmode\phantomsection\label{n:sj}For $\xi\in\spec$ put $s_j(\xi)=\sum_{i\le j}\xi_i$ for $j=1,2$ and
+$\gap(\xi)=\min_{1\le i<3}(\xi_i-\xi_{i+1})$. Write $s_j(f)=s_j(\lambda(f))$ for ergodic $f$.
+\end{definition}
+
+For a volume-preserving map this domination implies partial hyperbolicity. In a continuous metric making the lines orthogonal the product of the three $n$-step expansions is bounded above and below uniformly, since its volume density differs from $m$ by a bounded positive factor. The ratios of consecutive expansions decay exponentially in the dominated order. Hence $E_1$ expands and $E_3$ contracts uniformly. Conversely every member of $\pH_m(M)$ has such a splitting. We use the standard uniqueness, continuity and refinement properties of dominated splittings \cite{BG}. In particular, along smooth paths of such maps, integrated logarithmic expansions vary continuously.
+
+\begin{theorem}[Relative deformation]\label{th:relative}
+\leavevmode\phantomsection\label{n:CK}Let $\mathcal C$ be a path component of $\pH_m(M)$ all of whose members are ergodic. Let $f\in\mathcal C$ and let $K$ be a compact $m$-null set. If $\xi\in\spec$ and
+\begin{equation}\label{eq:maj}
+ s_1(\xi)<s_1(f),\qquad s_2(\xi)<s_2(f),
+\end{equation}
+there is a path in $\mathcal C$ from $f$ to a map with spectrum $\xi$. The path agrees with $f$ on a fixed neighborhood of $K$ and can be kept in an arbitrarily small uniform neighborhood of $f$.
+\end{theorem}
+
+Here uniform refers to the maps and their inverses, with no bound imposed on the change of derivatives. Compactness and nullity allow us to choose the excluded neighborhood after fixing the spectral step size.
+
+\begin{lemma}[Uniform step]\label{lem:step}
+\leavevmode\phantomsection\label{n:step}Given $\sigma>0$ and $a_1,a_2>0$, there is a $\delta_0>0$ with the following property. For every $0<\delta\le\delta_0$, every $f$ as above with $\gap(\lambda(f))\ge\sigma$, and every compact null set $K$, one can attain
+\[
+             s_j(g)=s_j(f)-\delta a_j\quad(j=1,2)
+\]
+by a path as in Theorem~\ref{th:relative}. The constant is independent of $f$ and $K$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{th:relative} from Lemma~\ref{lem:step}]
+\leavevmode\phantomsection\label{n:q}Take $a_j=s_j(f)-s_j(\xi)$. The straight segment between $\lambda(f)$ and $\xi$ has both gaps at least the smaller endpoint gap $\sigma>0$. Divide it into $q$ equal parts with $1/q\le\delta_0$ and apply the lemma at each successive endpoint. The two sums determine the triple, since its sum is zero. Intersect the finitely many neighborhoods of $K$ and allocate $1/q$ of the uniform tolerance to each step.
+\end{proof}
+
+\section{Proof of the uniform step}\label{sec:step}
+
+\subsection{Two local changes}\label{sec:local}
+\leavevmode\phantomsection\label{n:bit}Write $B$ for the unit ball in $\R^3$. For $i=1,2$ let $b_{i,t}$ rotate the $(i,i+1)$ coordinates by an angle $t\eta(|z|^2)$, where $0\le t\le1$ and $\eta$ is a smooth function supported away from the boundary, constant and nonzero near the origin. These maps preserve Lebesgue measure by polar coordinates and equal the identity near $\partial B$. Choose $\eta$ small in $C^1$. \leavevmode\phantomsection\label{n:Dj}For a matrix $A$ let $\Delta_j(A)$ be its leading $j$-rowed principal minor. Then
+\begin{equation}\label{eq:minor}
+ \Delta_j(Db_{i,t})=1\ (j\ne i),\qquad
+ \Delta_i(Db_{i,t})=\partial_i b_{i,t}^{\,i}>0 .
+\end{equation}
+Indeed, when the first $j$ coordinates contain the rotating pair, the two-dimensional Jacobian with the remaining coordinate fixed equals one. When they precede the pair they are fixed. The active derivative has average one by integration along lines parallel to the $i$-th axis. It is nonconstant at $t=1$, since it equals one near the boundary and the cosine of a small nonzero angle near the origin. \leavevmode\phantomsection\label{n:Q}Strict concavity of the logarithm gives
+\begin{equation}\label{eq:loss}
+ Q(t)=-\frac{1}{|B|}\int_B\log \Delta_i(Db_{i,t})\,dz,\qquad
+ Q(0)=0,\quad Q(1)=:Q_*>0.
+\end{equation}
+The function is the same for both choices of $i$.
+
+\leavevmode\phantomsection\label{n:G}We give the graph estimates explicitly. Fix a cut after coordinate $j$ and write a $j$-plane as the graph of a matrix $L$ from the first summand to the second. For a matrix $A$ close to the identity, the new slope is
+\begin{equation}\label{eq:graph}
+ \mathcal G_A(L)=(A_{21}+A_{22}L)(A_{11}+A_{12}L)^{-1}.
+\end{equation}
+For both cuts and $\norm L\le1$, we can require that $A_{11}+A_{12}L$ is invertible, that $\norm{\mathcal G_A(L)}\le 2$ and that the Lipschitz constant is at most $2$. These bounds hold on a fixed neighborhood of the identity by compactness. We choose the rotations inside a smaller neighborhood. All these statements use adapted orthonormal coordinates at source and target, with locally compatible choices of signs. Orthogonal sign changes do not change the slope bounds or the absolute values of the determinants.
+
+\leavevmode\phantomsection\label{n:eps}Fix a small number $\epsilon>0$, to be specified below. Choose $0<\beta<1$ so that if $A$ is sufficiently close to $Db_{i,t}(z)$ and $\norm L\le\beta$, then
+\begin{equation}\label{eq:logerr}
+ \left|\log|\det(A_{11}+A_{12}L)|
+            -\log\Delta_j(Db_{i,t}(z))\right|<\epsilon .
+\end{equation}
+This follows from \eqref{eq:minor} and uniform continuity on a compact set. \leavevmode\phantomsection\label{n:N}Choose an integer $N\ge2$ sufficiently large that
+\begin{equation}\label{eq:N}
+                 2\exp(-N\sigma/2)<\min(\beta,1/2).
+\end{equation}
+
+\subsection{A metric and a tower}\label{sec:tower}
+\leavevmode\phantomsection\label{n:norm}Begin with any continuous norm $|\cdot|_0$ from a Riemannian metric. Make the old lines $E_i$ orthogonal and prescribe on each the norm
+\begin{equation}\label{eq:metric}
+ |v|_x=\left(\prod_{k=0}^{p-1}|Df_x^k v|_0\right)^{1/p},
+ \qquad v\in E_i(x).
+\end{equation}
+\leavevmode\phantomsection\label{n:chi}This is a norm on a line. The one-step logarithmic expansion $\chi_i(x)$ for the new metric is $p^{-1}\log\norm{Df^p_x|E_i}_0$ by cancellation. Domination gives
+$\chi_i-\chi_{i+1}>0$ everywhere for all sufficiently large $p$. Ergodicity and bounded convergence give $\chi_i\to\lambda_i(f)$ in $L^1$ as $p\to\infty$. \leavevmode\phantomsection\label{n:V}Fix $p$ so large that the open set $V$ where both gaps exceed $\sigma/2$ has complement of measure less than $1/(8N^2)$. Put
+\[
+        \rho=\min_{x,i<3}(\chi_i(x)-\chi_{i+1}(x))>0 .
+\]
+Only $\rho$ and the choice of metric, among these estimates, need depend on the present diffeomorphism.
+
+\leavevmode\phantomsection\label{n:U}Rokhlin's lemma \cite{Rokhlin} gives a measurable tower of height $N$ and total measure greater than $3/4$. The ergodic transformation is aperiodic since $m$ is nonatomic. From the base discard $K$ and the points outside $\bigcap_{k=0}^{N-1} f^{-k} V$. The loss is at most $1/(8N)$. By inner regularity choose a compact remainder of measure greater than $1/(2N)$. It has an open neighborhood $U$ of measure greater than $1/(2N)$ whose closure misses $K$ and whose first $N$ closed levels are pairwise disjoint and contained in $V$.
+
+\leavevmode\phantomsection\label{n:wi}Set $w_i=2\delta a_i/Q_*$ and require $\delta_0$ small enough that $w_1+w_2<1/(4N)$ for $\delta\le\delta_0$. Inside $U$ choose two finite families of disjoint volume charts on rescaled balls with total masses $b_i$ satisfying
+\begin{equation}\label{eq:mass}
+                  w_i\le b_i\le 5w_i/4 .
+\end{equation}
+Here charts are disjoint also between the two families. To see this, straighten the volume locally and change linear coordinates so that the derivative of the chart at its center is an adapted orthonormal frame. The pulled-back density is a positive constant, which can vary from chart to chart. Rescale isotropically. Such images form a Vitali cover with bounded eccentricity for the fixed continuous metric, by compactness and a finite choice of initial charts. Take a disjoint cover up to a null set with individual volumes below $\min_i w_i/4$. Stop a first finite group upon reaching $w_1$, and a second upon reaching $w_2$.
+
+\leavevmode\phantomsection\label{n:bt}For $t=(t_1,t_2)\in[0,1]^2$ let $b_t$ be $b_{i,t_i}$ transported to each chart in family $i$, extended by the identity elsewhere. Put $g_t=f\circ b_t$. The charts can be made uniformly small enough to ensure \eqref{eq:logerr} for $A=Db_t(x)$ in the old adapted frames at $x,b_t x$. Indeed, in each chart the frame change after removing the common scalar radius tends uniformly to the identity at both points. The bounded model derivatives make the error uniform in $t$. The same choice ensures the bounds following \eqref{eq:graph}. The maps and their inverses can be made uniformly as close to $f$ and $f^{-1}$ as desired by uniform continuity. The path obtained by varying the parameters is smooth in space and continuous in the smooth topology.
+
+\subsection{Domination along the deformation}\label{sec:cones}
+\leavevmode\phantomsection\label{n:Fj}We check it for each $g=g_t$. Work relative to the old bundles $F_j=\bigoplus_{i\le j} E_i$ and $D_j=\bigoplus_{i>j} E_i$. The graph map for $Df$ contracts slopes and their differences by at most $\exp[-(\chi_j-\chi_{j+1})]$. A visit to $U$ is followed by $N-1$ steps outside $U$, since $b_t(U)=U$. For these $N$ steps the matrices of $Df$ are evaluated at $b_t x,f b_t x,\ldots,f^{N-1}b_t x$, all in $V$. Hence the whole block sends the unit slope ball into the $\beta$-ball and contracts differences by a factor less than $1/2$, by \eqref{eq:N}. Between blocks the factor per step is at most $e^{-\rho}$.
+
+\leavevmode\phantomsection\label{n:Fhat}For clarity, start with the old horizontal plane at $g^{-n}x$ and transport it to $x$. A segment ending inside a block has a final incomplete part of length less than $N$, with slope bound $2$ and Lipschitz bound $2$. Any segment starting outside $U$ initially uses only diagonal maps until its first visit. At every visit the incoming slope is at most $\beta$, including the first, when it is zero. The transported graphs converge uniformly. Indeed, two histories compared over the last $n$ steps start with slopes bounded by $2$. Before their first common visit they contract by $e^{-\rho}$ per step. At that visit both slopes are at most $\beta$, since a previous visit in either history was at least $N$ steps earlier. \leavevmode\phantomsection\label{n:lim}Thus differences at the endpoint are bounded by $C\tau^n$ with $\tau=\max(e^{-\rho},2^{-1/N})<1$ and a constant accounting for the last incomplete block. This proves continuity and invariance of the limiting planes $\widehat F_j$, including continuity in $t$. The two planes are nested by construction.
+
+\leavevmode\phantomsection\label{n:tau}We detail why these estimates give domination. Along the limiting graphs the derivative of the graph map over $n$ steps has norm at most $C'\tau^n$ by the same block bounds. In intrinsic tangent coordinates on the Grassmannian this derivative acts on a linear map $Z$ by
+\[
+        Z\longmapsto \overline{Dg^n}\, Z\,(Dg^n|_{\widehat F_j})^{-1},
+\]
+where the bar denotes the action on the quotient by $\widehat F_j$. The intrinsic and graph norms are uniformly equivalent on these bounded graphs. Testing on rank-one maps gives
+\begin{equation}\label{eq:quotient}
+ \norm{\overline{Dg^n}}\ \norm{(Dg^n|_{\widehat F_j})^{-1}}\le C''\tau^n .
+\end{equation}
+\leavevmode\phantomsection\label{n:Y}In a continuous orthogonal complement the cocycle has upper triangular blocks $\left(\begin{smallmatrix}A&B\\0&D\end{smallmatrix}\right)$. Pulling back complementary graphs acts by $Y\mapsto A^{-1}(YD-B)$. By \eqref{eq:quotient} a fixed long iterate contracts sections, giving an invariant complementary bundle. Uniqueness for the iterate gives invariance for one step. This proves domination at both cuts. Intersecting the first complementary bundle with $\widehat F_2$ gives the middle line, and the second complementary bundle gives the last line. The determinant argument of \sect{sec:deform} gives partial hyperbolicity. Thus every $g_t$ lies in $\mathcal C$ and is ergodic.
+
+\subsection{The two partial sums}\label{sec:degree}
+Use projection to $F_j$ along $D_j$ to measure $j$-volume on $\widehat F_j$. This continuous change of volume contributes a coboundary, of integral zero. For the graph $L=L_j(x)$ of $\widehat F_j(x)$ the projected logarithmic Jacobian of $g_t$ is exactly
+\begin{equation}\label{eq:exact}
+       \sum_{i\le j}\chi_i(b_t x)
+         +\log|\det(A_{11}+A_{12}L)|,\qquad A=Db_t(x).
+\end{equation}
+Indeed the first $j$ coordinates after $Db_t$ are obtained by applying $A_{11}+A_{12}L$, and $Df$ is diagonal between adapted frames. The first term integrates to $s_j(f)$ because $b_t$ preserves $m$. Off the balls the second term vanishes. On them the incoming slope is at most $\beta$, and the model averages are exact since the chart densities are constant. Thus
+\begin{equation}\label{eq:step}
+ \big|s_j(f)-s_j(g_t)-b_j Q(t_j)\big|
+             \le\epsilon(b_1+b_2).
+\end{equation}
+\leavevmode\phantomsection\label{n:tj}Choose $\epsilon$ at the outset so that $5\epsilon(a_1+a_2)/(2Q_*)<\min(a_1,a_2)/2$. The error in \eqref{eq:step} is less than $\delta a_j/2$. On $t_j=0$ the loss is below $\delta a_j$ and on $t_j=1$ it is above $\delta a_j$. The Poincar\'e--Miranda theorem, in the form of \cite[Lemma 2.3]{BKRH}, gives simultaneous equality at a parameter $t^*$. The segment from $0$ to $t^*$ gives the path. All choices up to $N$ and the upper bound on $\delta_0$ depend only on $\sigma,a_1,a_2$ and the fixed rotations. This proves Lemma~\ref{lem:step}.\qed
+
+\section{Components with large exponents}\label{sec:classes}
+
+We need ergodicity along the deformation and initial maps with both partial sums arbitrarily large.
+
+\begin{definition}\label{def:flow}
+\leavevmode\phantomsection\label{n:flow}Let $G^t$ be a smooth volume-preserving Anosov flow with strong lines $E_G^s,E_G^u$ and flow direction $E_G^0$. \leavevmode\phantomsection\label{n:trans}We call a smooth volume-preserving diffeomorphism $h$ transverse for this flow if
+\begin{equation}\label{eq:trans}
+ Dh(E_G^u)\pitchfork E_G^{\cs},\qquad
+ Dh^{-1}(E_G^s)\pitchfork E_G^{\cu},
+\end{equation}
+where each plane includes the flow direction and comparisons are at the image point. This is the self-transversality condition of Bonatti, Gogolev, Hammerlindl and Potrie \cite[Definition 2.1]{BGHP}.
+\end{definition}
+
+\begin{proposition}\label{prop:flow}
+\leavevmode\phantomsection\label{n:fT}Suppose $\pi_1(M)$ is not virtually solvable. For a transverse $h$, all the maps
+\begin{equation}\label{eq:sandwich}
+                 f_T=G^T\circ h\circ G^T,\qquad T\gg1,
+\end{equation}
+belong to one path component of $\pH_m(M)$. Every member of that component is accessible and $K$. Moreover $\min(s_1(f_T),s_2(f_T))\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Barthelm\'e, Fenley and Potrie \cite[Theorem A]{BFP} show that \eqref{eq:sandwich} is a strong collapsed Anosov flow for all sufficiently large real $T$. In particular it is partially hyperbolic. The collapse is a continuous map homotopic to the identity carrying flow orbits to center curves and intertwining the diffeomorphism with a self orbit equivalence. We need the component theorem \cite[Theorem C]{BFP}, which keeps the collapsed property on the whole partially hyperbolic path component. Every volume-preserving map has full nonwandering set. Theorem A of Fenley and Potrie \cite{FPaccess} therefore gives accessibility and the $K$-property throughout. Varying $T$ gives a smooth path.
+
+\leavevmode\phantomsection\label{n:rate}Use a continuous metric adapted to the flow splitting, with generating vector of length one. For some $b>0,C\ge1$ the flow expands $E_G^u$ by at least $C^{-1}e^{bT}$ and contracts $E_G^s$ by at most $Ce^{-bT}$. In a fixed narrow cone about $E_G^u$, the first $DG^T$ increases the unstable component by at least $C^{-1}e^{bT}$ and makes the relative transverse component uniformly small. By \eqref{eq:trans} and compactness the unstable component after $Dh$ has at least a fixed positive fraction of the incoming norm. The last $DG^T$ returns the cone strictly inside itself with total expansion at least $c e^{2bT}$, $c>0$ independent of large $T$. Iteration bounds the top exponent below by $2bT+\log c$. Apply the same argument to $f_T^{-1}$ with the second transversality condition. Its largest exponent is $-\lambda_3(f_T)=s_2(f_T)$.
+\end{proof}
+
+\begin{lemma}\label{lem:lift}
+On $T^1S$ with the geodesic flow of a fixed hyperbolic metric and its normalized Liouville measure, the normalized derivative lift of every surface mapping class has a transverse representative.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:Tpsi}Identify unit tangent bundles with the bundle of oriented rays. If $\psi$ is a smooth representative, denote its lift by $T\psi$. For the original metric $r$ and $r'=\psi_*r$, the map $T\psi$ conjugates the geodesic flows $G^t$ and $G'{}^t$ and takes one Liouville measure to the other. Join $r'$ to $r$ by a smooth path of hyperbolic metrics as in \cite[\S3]{BGHP}, for instance by uniformizing the positive metrics on the linear segment. Smooth dependence follows from the implicit function theorem for the curvature equation, whose conformal linearization at curvature $-1$ is invertible.
+
+\leavevmode\phantomsection\label{n:k}The path of time-one maps is partially hyperbolic, isotopic to the identity, and has a smooth path of invariant volumes. By \cite[Proposition 2.7]{BGHP} there is a map $k$ isotopic to the identity taking the initial volume to the final one and carrying the unstable line transversely to the final center-stable plane, with the inverse condition for the stable line. The construction uses a smooth volume identification and a finite composition of smooth time maps, so $k$ can be taken smooth. Since $T\psi$ matches the two splittings exactly, $h=k\circ T\psi$ satisfies both conditions in \eqref{eq:trans}. This works for either orientation of $\psi$.
+\end{proof}
+
+\begin{proof}[Proof of the spectral assertions of Theorems~\ref{th:main} and \ref{th:other}]
+The fundamental group of $T^1S$ surjects onto a surface group of genus at least two. For a derivative lift use Lemma~\ref{lem:lift} and Proposition~\ref{prop:flow}. Given $\xi$, take $T$ large enough for \eqref{eq:maj} and apply Theorem~\ref{th:relative}. All such choices belong to a common component. Moser's theorem \cite{Moser} transports the construction to any prescribed smooth probability volume by an isotopy to the identity.
+
+To see exactly which classes this covers, Hammerlindl and Potrie \cite[Corollary 1.4]{HP} show that every partially hyperbolic map on $T^1S$ is a collapsed Anosov flow. By \cite[Theorem 11.2]{BFP}, its isotopy class is a conjugate of a normalized derivative class. Take a smooth representative of the conjugating class, using smoothing in dimension three \cite{Moise}, and adjust the volume by Moser's theorem, using positive densities if the conjugacy reverses orientation. Smooth conjugation transports the whole path component and preserves the spectrum. Conversely every such conjugate class is covered by the construction.
+
+\leavevmode\phantomsection\label{n:f0}On a closed hyperbolic three-manifold choose $f_0\in\pH_m(M)$ in the given class. Its mapping class has finite order $q$ by Gabai's theorem \cite{Gabai} and finiteness of the isometry group. Each $f_0^{1+kq}$, $k\ge 0$, lies in the same isotopy class. Every member of $\pH_m(M)$ is accessible and $K$ by Fenley and Potrie \cite[Theorems A and B]{FPhyp}. The two partial sums for $f_0$ are positive and multiplication by $1+kq$ makes both arbitrarily large. Apply Theorem~\ref{th:relative} starting at the chosen power. Here the starting component within the partially hyperbolic space can depend on the requested spectrum. \leavevmode\phantomsection\label{n:id}For the flow assertion take $h=\mathrm{id}$ in Proposition~\ref{prop:flow}.
+
+In each case ordinary smooth isotopy between volume-preserving endpoints can be taken conservative. Indeed, correct the pulled-back volumes along the isotopy by Moser's construction applied to the straight paths from $m$ to these volumes, with the isotopy parameter as an extra parameter. Choosing primitives by a fixed linear right inverse to the exterior derivative makes the correction the identity at both endpoints.
+\end{proof}
+
+\section{Two hyperbolic sets and a measurable obstruction}\label{sec:sets}
+
+\begin{lemma}\label{lem:katok}
+\leavevmode\phantomsection\label{n:eta}Suppose $g\in\pH_m(M)$ is ergodic and $\lambda_2(g)\ne0$. Given $\eta>0$, there is a compact invariant hyperbolic $m$-null set $K$ with
+\[
+ \topent(g|K)>h_m(g)-\eta,\qquad
+ \left|\int\log\norm{Dg|E^c}\,d\nu-\lambda_2(g)\right|<\eta
+\]
+for every invariant probability $\nu$ supported on $K$.
+\end{lemma}
+
+\begin{proof}
+Here $m$ is a hyperbolic measure with positive entropy by Pesin's formula. The Oseledets decomposition on a full measure set is the restriction of the global dominated splitting. Apply the horseshoe approximation of Wang, Zou and Cao \cite[Theorem 1.1(i)--(v)]{WZC} with error below $\min_i|\lambda_i(g)|/12$ and weak convergence tolerance chosen for the continuous center observable. Use the union of the cyclic translates of their horseshoe for an iterate. The uniform rates in part (v) imply hyperbolicity on this whole union. The construction in \cite[\S3]{WZC} conjugates the return on the horseshoe to a full shift on finitely many symbols. Its finitely many translates are closed with empty interior and their union is proper. By ergodicity and full support the invariant union has measure zero.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:sets}]
+\leavevmode\phantomsection\label{n:R}Choose $R>2H+2$ so large that $s_1(\xi)<3R$ and $s_2(\xi)<2R$. Start at a map from \sect{sec:classes} whose partial sums exceed $4R$ and $5R$, respectively. The intermediate spectra, their partial sums and the corresponding entropies are
+\[
+\begin{array}{c@{\qquad}cc@{\qquad}c}
+ \toprule
+ \lambda &s_1&s_2&h_m\\ \midrule
+ (4R,R,-5R)&4R&5R&5R\\
+ (3R,-R,-2R)&3R&2R&3R\\
+ \xi&s_1(\xi)&s_2(\xi)&\max(s_1(\xi),s_2(\xi))\\
+ \bottomrule
+\end{array}
+\]
+Both columns of partial sums decrease strictly. First apply Theorem~\ref{th:relative} to attain the first row. Apply Lemma~\ref{lem:katok} with $\eta=R/4$ to get $K_+$. A second application of the relative theorem, fixing a neighborhood of $K_+$, gives the second row. Obtain $K_-$ there with the same tolerance. Finally prescribe $\xi$ while fixing a neighborhood of $K_+\cup K_-$.
+
+On each retained set both the map and its derivative cocycle are unchanged. Uniqueness of dominated splittings on the set keeps the center line unchanged. A nonempty intersection of the two sets would support an invariant probability with incompatible center averages. The two signs give the asserted stable dimensions. Indeed, a positive lower bound for all averages of a continuous function on an invariant compact set gives a positive uniform lower bound for all sufficiently long orbit averages, by taking limits of empirical measures. Apply this to the signed logarithmic center expansion. This proves \eqref{eq:sets} and completes both realization theorems.
+\end{proof}
+
+\begin{corollary}\label{cor:norm}
+For the realizing maps with \eqref{eq:sets} there is no measurable family of norms on $E^c$ in which $Df$ acts by multiplication of lengths by a constant. In particular, when $\lambda_2=0$ the center admits no measurable invariant norm.
+\end{corollary}
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:ax}In a fixed smooth ambient metric set $a(x)=\log\norm{Df|E^c(x)}$. The dominated bundles are H\"older by the invariant section theorem \cite{HPS}, so $a$ is H\"older. A measurable change of line norm is multiplication by $e^{u(x)}$ for a finite measurable $u$. The asserted similarity would give $a=c+u-u\circ f$ almost everywhere for some constant $c$. The metric construction \eqref{eq:metric} with $p$ large makes domination and the two outer signs hold in one step. These smooth conservative maps are accessible and center bunched, the latter being automatic for a one-dimensional center \cite{BWerg}. By Wilkinson \cite[Theorem A(III)]{Wilk} the transfer has a continuous version. The equation holds everywhere by full support. Every invariant probability would then integrate $a$ to $c$, contrary to \eqref{eq:sets}.
+\end{proof}
+
+\section{Branching of the center}\label{sec:branch}
+
+\begin{definition}\label{def:curves}
+\leavevmode\phantomsection\label{n:curves}A complete center curve is a $C^1$ integral curve of the center line parametrized by arc length on $\R$. We compare solutions through the same point at time zero, with the same initial orientation. Denote by $\mathcal B$ the set of points with at least two such solutions. They may agree on an interval containing zero. Write $E^{\cs}=E^s\oplus E^c$ and $E^{\cu}=E^c\oplus E^u$.
+\end{definition}
+
+Throughout this section the base action is pseudo-Anosov. \leavevmode\phantomsection\label{n:W}We recall precisely the geometric facts used. In the universal cover there are branching foliations $\mathcal W^{\cs}$ and $\mathcal W^{\cu}$ tangent to the two planes. Their leaves, which we call sheets, are properly embedded separating $C^1$ planes. Sheets of one family may touch but do not cross. Each lies on a closed side of any other sheet of that family. The $\cs$ sheets are saturated by strong stable lines, the $\cu$ sheets by strong unstable lines. These are properties of the branching foliations of Burago and Ivanov \cite{BI}, as described in \cite[\S3]{BFP}. The bundles are orientable in this setting \cite[\S12]{FPpseudo}. Passing to the square preserves their orientations without changing the bundles, and the two foliations obtained for the square are invariant under $f$ itself \cite[Corollary 12.2]{FPpseudo}.
+
+We need two further facts specific to this setting.
+\begin{enumerate}
+\item Every complete lifted center curve is a component of an intersection of a $\cs$ sheet and a $\cu$ sheet. This is Fenley and Potrie \cite[Proposition 12.1 and Remark 12.3]{FPpseudo}, using \cite[Proposition 10.6]{BFP}.
+\item In one sheet, two center leaves meeting at a point agree on one of the two rays from it. This is \cite[Lemma 9.2 and \S12]{FPpseudo}, with time reversed for the other family.
+\end{enumerate}
+The first fact concerns all solutions of the center equation. A statement about a selected family of curves would be insufficient here.
+
+\subsection{No continuous foliation}\label{sec:nofol}
+Suppose a foliation tangent to $E^c$ exists. Lift it, orient the line upstairs, and use arc length to parametrize its trajectories. The trajectories are complete and depend continuously on their initial points on each bounded time interval. Indeed, in a sufficiently small box the plaques are graphs over a fixed axis. Their derivatives are determined by the continuous direction field, so plaque convergence also gives convergence of the arc length coordinates. Compactness downstairs gives uniform local extensions, and one concatenates finitely many boxes on a bounded interval.
+
+\leavevmode\phantomsection\label{n:L}Fix any sheet $L$ through a point $x$. A trajectory starting off $L$ stays in the closed side in which it starts. It belongs to a sheet of the same family by the first fact above, and sheets do not cross. Approaching $x$ from each of the two sides proves that the chosen trajectory through $x$ stays in $L$. This holds for every sheet through $x$ in either family.
+
+\leavevmode\phantomsection\label{n:L12}It follows that two sheets of one family which meet are equal. Let $L_1,L_2$ be $\cs$ sheets through $x$ and let $c$ be the chosen trajectory through $x$. By what was just shown $c$ lies in both. Each $L_i$ is a $C^1$ surface saturated by strong stable lines. Take a short arc $c_0$ of $c$ around $x$ and short stable plaques through its points. In a small chart of $L_i$ the arc and the plaques are graphs over two transverse axes, so a plaque meets $c_0$ only once. The plaques therefore give a continuous injective map from a square into $L_i$. By invariance of domain its image is a neighborhood of $x$ in $L_i$, and this image is the same for $i=1,2$. The same argument applies at every point of $L_1\cap L_2$, so the intersection is open in $L_1$. It is also closed, the sheets being properly embedded. Hence $L_1\subset L_2$, and by symmetry $L_1=L_2$. The same holds for $\cu$ sheets, with unstable plaques.
+
+Thus $\mathcal W^{\cs}$ and $\mathcal W^{\cu}$ have no branching. They are $f$-invariant foliations tangent to $E^{\cs}$ and $E^{\cu}$, so $f$ is dynamically coherent. This contradicts the incoherence theorem of Barthelm\'e, Fenley, Frankel and Potrie \cite[Theorem A]{BFFP}. In particular $\mathcal B$ is nonempty. Otherwise uniqueness and compactness of unit-speed solutions would give a continuous local flow and hence a tangent foliation by taking transverse disks.
+
+\subsection{How large is the exceptional set?}\label{sec:size}
+\leavevmode\phantomsection\label{n:Ld}For each of the two families, select a sheet through every point of a fixed countable dense set upstairs. These sheets cover all points that belong to distinct sheets of that family. To prove this, let $L_1,L_2$ be distinct sheets through $x$. At a relative boundary point of their intersection in $L_1$ their local graphs differ arbitrarily nearby. Such a point exists since the planes are connected, closed and distinct. In a small box the two ordered graphs enclose a nonempty open gap. Pick a point of the dense set in that gap and let $L$ be its selected sheet. A short positively transverse segment through the point, joining the two graphs, meets $L$ exactly once. Indeed $L$ separates and every crossing has the same sign, using the continuous coorientation on the universal cover. The endpoints are on opposite sides. Noncrossing now puts the whole of $L_1$ and $L_2$ in opposite closed sides of $L$, so $x\in L$.
+
+If two complete solutions through $x$ were intersections of the same pair of sheets, transversality would give equality. Hence the selected sheets from the two families cover the lift of $\mathcal B$. Countably many compact embedded surface patches suffice after projection. This proves the asserted upper bound, nullity and meagreness.
+
+\leavevmode\phantomsection\label{n:U12}For the lower bound take two different complete solutions through a lifted point. Suppose they use the pairs $(L_1,U_1)$ and $(L_2,U_2)$ of $\cs$ and $\cu$ sheets. Inserting the intersection of $L_1$ and $U_2$ through the point gives two distinct solutions sharing one sheet. The inserted curve is complete since a component of a transverse intersection of closed properly embedded planes is a closed one-manifold without boundary in the complete ambient metric. Interchange time directions if necessary so that the common sheet is $U$ of type $\cu$.
+
+\leavevmode\phantomsection\label{n:p}The two curves in $U$ agree on a ray. Orient them so that they agree up to a first departure point $p$ and differ arbitrarily soon afterwards, taking the endpoint of the maximal common ray. Write $L_1,L_2$ for their respective $\cs$ sheets. Arbitrarily near $p$ on the departing side, the first curve has points outside $L_2$. Otherwise it would locally continue in the transverse intersection $U\cap L_2$.
+
+\leavevmode\phantomsection\label{n:y}Work in a small coordinate disk in $L_1$ around $p$ with the stable lines nearly vertical and center directions nearly horizontal. The stable plaques through a short open common arc fill a relatively open patch of $L_1$ contained in $L_2$, by stable saturation. Choose a point $y$ of the first curve outside $L_2$ sufficiently close to $p$ on the departing side. Its stable plaque is disjoint from $L_2$. Every point in a sufficiently small part of the common patch near $p$ admits a center arc in $L_1$ meeting this plaque. More explicitly, take the two slope bounds relative to the respective axes smaller than $1/10$ in a square centered at $p$. Take $y$ and the starting points in its concentric square of one tenth the side length. The stable graph through $y$ spans the vertical interval and each center solution extends across the middle half of the horizontal interval by the slope bound. The two graphs intersect by the intermediate value theorem. A solution in $L_2$ from the same starting point cannot meet this plaque. Extend the two solutions inside their complete sheets. They are distinct and project to distinct parametrized solutions by uniqueness of path lifting. Hence the common patch, after shrinking and projecting, lies in $\mathcal B$. This finishes the proof of Theorem~\ref{th:branch}.\qed
+
+\subsection{Positive entropy measures}\label{sec:entropy}
+The surface covering also applies to singular invariant measures. \leavevmode\phantomsection\label{n:lc}For an ergodic invariant probability $\nu$ put
+$\lambda_c(\nu)=\int\log\norm{Df|E^c}\,d\nu$.
+
+\begin{corollary}\label{cor:entropy}
+If $h_\nu(f)>|\lambda_c(\nu)|$, then $\nu(\mathcal B)=0$. In particular every ergodic probability with zero center exponent and positive entropy has a unique complete center curve through almost every point.
+\end{corollary}
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:Bn}We show that charging a $\cs$ patch forces $h_\nu(f)\le \max(0,\lambda_c(\nu))=:b$. Apply the same argument to the inverse for a $\cu$ patch. Fix $\epsilon>0$. By the local entropy theorem of Brin and Katok \cite{BK} and Birkhoff's theorem, there is a positive-measure subset of the charged patch, a radius $r>0$, a constant $C$ and an integer $n_0$ such that on this subset
+\begin{equation}\label{eq:local}
+ \nu(B_n(x,r))\le e^{-n(h_\nu(f)-\epsilon)}\quad(n\ge n_0),
+ \qquad \norm{Df^j|E^c(x)}\le C e^{j(b+\epsilon)}\quad(j\ge0).
+\end{equation}
+Here $B_n$ requires distances less than $r$ at times $0,\ldots,n-1$. Uniform constants are obtained by a countable exhaustion.
+
+\leavevmode\phantomsection\label{n:I}Choose $d<r/8$ so that at distance $2d$ or less the oscillation of $\log\norm{Df|E^c}$ is below $\epsilon$. Cover the patch by smaller stable boxes, retaining positive measure in one. Take a short center transversal $I$ in that sheet. The box can be chosen so every stable leg to $I$ has forward images of length below $d$ at all times, by uniform contraction up to a constant. Write $z(x)\in I$ for its intersection with the stable plaque of $x$.
+
+\leavevmode\phantomsection\label{n:kappa}An interval on $I$ of length at most $\kappa e^{-n(b+2\epsilon)}$ containing $z(x)$ has images of length less than $d$ through time $n$, for $C\kappa<d$ and $\kappa<d$. Indeed, as long as preceding lengths are less than $d$, each point on the interval tracks the orbit of $x$ within $2d$. Multiplying the derivative bounds from \eqref{eq:local} with this extra error gives length at time $j$ at most $C e^{j(b+2\epsilon)}$ times the initial length. This closes the induction. Two points of the chosen subset projecting to the same interval therefore remain within $3d$ through time $n$. \leavevmode\phantomsection\label{n:O}Partitioning $I$ gives a cover by $O(e^{n(b+2\epsilon)})$ Bowen balls centered in the subset. Its positive measure and \eqref{eq:local} imply $h_\nu(f)\le b+3\epsilon$. Let $\epsilon$ decrease to zero and use the countable covering. The exceptional set is measurable, since two unit-speed solutions can be distinguished at a rational time by a distance at least $1/k$ for some $k$, and the solution spaces on compact time intervals are compact. Projection of these closed conditions exhibits $\mathcal B$ as an $F_\sigma$ set.
+\end{proof}
+
+The conclusion concerns the initial point of a complete solution. It does not assert the existence of a foliation on a saturated full-measure set.
+
+\section{Open problems}\label{sec:end}
+
+\emph{Boundary spectra.} The role of domination is visible in \eqref{eq:N}. As an adjacent gap tends to zero, the tower needed for the argument grows and the guaranteed step size shrinks to zero, so the proof gives no spectrum with a repeated entry. A repeated exponent is impossible for a dominated splitting into lines. It remains to determine which boundary spectra are attained by smooth ergodic maps in the same isotopy classes when partial hyperbolicity is dropped.
+
+\emph{Other components.} Bochi, Katok and Rodriguez Hertz state \cite[Conjecture 1.2]{BKRH} for every component of the conservative diffeomorphisms. The argument needs a partially hyperbolic ergodic map in the component whose two partial sums are both large. We obtain one from an Anosov flow or from powers of a map with finite mapping class, and we have no substitute for this step in the other components.
+
+\emph{Germs of center curves.} Theorem~\ref{th:branch} concerns complete curves. It would be useful to determine the size of the set where the germ of a center curve fails to be unique. In the lower bound the two curves through a point of the open patch can be taken to agree near that point and to separate only later, so the proof says nothing about germs there.
+
+\section*{Acknowledgments and funding}
+This work grew out of a question of the first author. The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). Joshua Paik's contribution was unfunded.
+
+The research was carried out by Codex and Claude agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a shared memory built and used by many Claude and Codex agents.
+
+\section*{Code and data availability}
+The source of this paper is at\newline\url{https://github.com/yspennstate/lyapunov-spectra-partially-hyperbolic}. The proofs are analytic, and no experimental data or computer calculations are used. Math Brain is described at
+\url{https://github.com/yspennstate/math-brain-public}, and the Brain framework at
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+Project information: \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Convex Nexus Capital and has a management role there. Joshua Paik has nothing to declare.
+
+\section*{\large Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on the use of AI systems to prove mathematical results. Joshua Paik posed the question on the integrability of the zero Lyapunov space, and Yitzchak Shmalo directed the investigation and its extension to prescribed spectra. Six AI agents worked on the mathematics and the text, one after another or in parallel, passing written reports. An agent running Anthropic's Claude developed an initial reversible example. An agent running OpenAI Codex (model GPT-6) found the relative deformation argument, the constructions and the proofs on branching, starting from the work of Bochi, Katok and Rodriguez Hertz~\cite{BKRH} and using the examples of Bonatti, Gogolev, Hammerlindl and Potrie~\cite{BGHP}, the results of Fenley and Potrie~\cite{FPpseudo} and the incoherence theorem of Barthelm\'e, Fenley, Frankel and Potrie~\cite{BFFP}, and wrote the text. It gave three Codex subagents separate tasks: two read sections of the argument and one supplied background. A last agent, running Claude Sonnet 5.6, checked the cited statements against their sources and rewrote one step in the proof about foliations tangent to the center. No formal verification was used. The authors are responsible for every statement and for any remaining error.
+
+\begin{thebibliography}{99}
+
+\bibitem{BFFP}
+T. Barthelm\'e, S. R. Fenley, S. Frankel and R. Potrie,
+\emph{Dynamical incoherence for a large class of partially hyperbolic diffeomorphisms}, \arxiv{2002.10315}.
+
+\bibitem{BFP}
+T. Barthelm\'e, S. R. Fenley and R. Potrie,
+\emph{Collapsed Anosov flows and self orbit equivalences}, Comment. Math. Helv. \textbf{98} (2023), 771--875. \href{https://doi.org/10.4171/CMH/557}{doi:10.4171/CMH/557}.
+
+\bibitem{BG}
+J. Bochi and N. Gourmelon, \emph{Some characterizations of domination}, Math. Z. \textbf{263} (2009), 221--231. \arxiv{0808.3811}.
+
+\bibitem{BKRH}
+J. Bochi, A. Katok and F. Rodriguez Hertz, \emph{Flexibility of Lyapunov exponents}, Ergodic Theory Dynam. Systems \textbf{42} (2022), 554--591. \arxiv{1908.07891}.
+
+\bibitem{BGHP}
+C. Bonatti, A. Gogolev, A. Hammerlindl and R. Potrie, \emph{Anomalous partially hyperbolic diffeomorphisms III. Abundance and incoherence}, Geom. Topol. \textbf{24} (2020), 1751--1790. \arxiv{1706.04962}.
+
+\bibitem{BK}
+M. Brin and A. Katok, \emph{On local entropy}, in Geometric Dynamics, Lecture Notes in Math. \textbf{1007}, Springer, 1983, 30--38.
+
+\bibitem{BI}
+D. Burago and S. Ivanov, \emph{Partially hyperbolic diffeomorphisms of 3-manifolds with abelian fundamental groups}, J. Mod. Dyn. \textbf{2} (2008), 541--580.
+
+\bibitem{BWerg}
+K. Burns and A. Wilkinson, \emph{On the ergodicity of partially hyperbolic systems}, Ann. of Math. (2) \textbf{171} (2010), 451--489.
+
+\bibitem{FPaccess}
+S. R. Fenley and R. Potrie, \emph{Accessibility and ergodicity for collapsed Anosov flows}, \arxiv{2103.14630}.
+
+\bibitem{FPhyp}
+S. R. Fenley and R. Potrie, \emph{Ergodicity of partially hyperbolic diffeomorphisms in hyperbolic 3-manifolds}, Adv. Math. \textbf{401} (2022), 108315. \arxiv{1809.02284}.
+
+\bibitem{FPpseudo}
+S. R. Fenley and R. Potrie, \emph{Partial hyperbolicity and pseudo-Anosov dynamics}, Geom. Funct. Anal. \textbf{34} (2024), 409--485. \arxiv{2102.02156}.
+
+\bibitem{Gabai}
+D. Gabai, \emph{The Smale conjecture for hyperbolic 3-manifolds}, J. Differential Geom. \textbf{58} (2001), 113--149. \href{https://doi.org/10.4310/jdg/1090348284}{doi:10.4310/jdg/1090348284}.
+
+\bibitem{HP}
+A. Hammerlindl and R. Potrie, \emph{Horizontality of partially hyperbolic foliations}, preprint, 2026. \arxiv{2503.08077v2}.
+
+\bibitem{HPS}
+M. W. Hirsch, C. C. Pugh and M. Shub, \emph{Invariant manifolds}, Lecture Notes in Math. \textbf{583}, Springer, 1977.
+
+\bibitem{Moise}
+E. E. Moise, \emph{Geometric topology in dimensions 2 and 3}, Graduate Texts in Math. \textbf{47}, Springer, 1977.
+
+\bibitem{Moser}
+J. Moser, \emph{On the volume elements on a manifold}, Trans. Amer. Math. Soc. \textbf{120} (1965), 286--294.
+
+\bibitem{Pesin}
+Ya. B. Pesin, \emph{Characteristic Lyapunov exponents and smooth ergodic theory}, Russian Math. Surveys \textbf{32} (1977), no. 4, 55--114.
+
+\bibitem{Rokhlin}
+V. A. Rokhlin, \emph{A general measure-preserving transformation is not mixing}, Dokl. Akad. Nauk SSSR \textbf{60} (1948), 349--351.
+
+\bibitem{BrainFramework}
+Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{WZC}
+J. Wang, R. Zou and Y. Cao, \emph{The approximation of Lyapunov exponents by horseshoes for $C^1$-diffeomorphisms with dominated splitting}, \arxiv{1901.03013v1}. Published as \emph{The approximation of uniform hyperbolicity for $C^1$ diffeomorphisms with hyperbolic measures}, J. Differential Equations (2021), \href{https://doi.org/10.1016/j.jde.2020.11.032}{doi:10.1016/j.jde.2020.11.032}.
+
+\bibitem{Wilk}
+A. Wilkinson, \emph{The cohomological equation for partially hyperbolic diffeomorphisms}, Ast\'erisque \textbf{358} (2013), 75--165.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+\phantomsection\label{sec:notation}
+The third column links to the section in which a symbol is introduced, the fourth to the defining passage.
+
+\pdflinkmargin=0pt
+\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{9pt}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}l@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+$M$, $m$ & three-manifold and smooth probability volume & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:M]{p.~\pageref*{n:M}}\\
+$\pH_m(M)$, $C^\infty$ & smooth volume-preserving partially hyperbolic diffeomorphisms with three nonzero bundles & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:P]{p.~\pageref*{n:P}}\\
+$E^u$, $E^c$, $E^s$ & unstable, center and stable bundles & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:E]{p.~\pageref*{n:E}}\\
+$\spec$, $\xi$, $\xi_1$, $\xi_2$, $\xi_3$, $\R^3$, $\R$ & triples with distinct decreasing entries of sum zero, a prescribed triple and its entries; the real line & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:S]{p.~\pageref*{n:S}}\\
+$\lambda(f)$ & ordered Lyapunov exponents for the volume & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:lam]{p.~\pageref*{n:lam}}\\
+$K$-system, $e$ & system with trivial Pinsker algebra; base of logarithms & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:Ksys]{p.~\pageref*{n:Ksys}}\\
+$S$, $T^1S$ & closed oriented surface of genus at least two and its unit tangent bundle & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:Surf]{p.~\pageref*{n:Surf}}\\
+$K_+$, $K_-$, $K_\pm$, $H$, $\topent$, $Df$, $\norm{\cdot}$, $D$ & hyperbolic sets with positive and negative center growth, the lower bound for both, topological entropy, derivative and norm & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:Kpm]{p.~\pageref*{n:Kpm}}\\
+$C^1$ & once continuously differentiable & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:C1]{p.~\pageref*{n:C1}}\\
+$h_m$, $a$ & entropy for the volume; the positive entry of $(a,0,-a)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:ex]{p.~\pageref*{n:ex}}\\
+$E_i$, $E_1$, $E_2$, $E_3$, $E_{i+1}$, $n_0$, $\theta$, $f^{n_0}$, $i$ & ordered invariant lines, domination time and factor, index of a line & \hyperref[sec:deform]{\S\ref*{sec:deform}} & \hyperref[n:Ei]{p.~\pageref*{n:Ei}}\\
+$s_j$, $s_j(\xi)$, $\gap$, $\xi_i$, $j$ & sum of the first $j$ entries, least adjacent gap, cut index & \hyperref[sec:deform]{\S\ref*{sec:deform}} & \hyperref[n:sj]{p.~\pageref*{n:sj}}\\
+$\mathcal C$, $K$, $s_1$, $s_2$ & path component with all members ergodic, compact null set kept fixed locally, the two partial sums & \hyperref[sec:deform]{\S\ref*{sec:deform}} & \hyperref[n:CK]{p.~\pageref*{n:CK}}\\
+$\sigma$, $a_1$, $a_2$, $a_j$, $\delta$, $\delta_0$, $g$ & lower bound for the gaps, prescribed decrements, step size and its largest value, the map reached & \hyperref[sec:deform]{\S\ref*{sec:deform}} & \hyperref[n:step]{p.~\pageref*{n:step}}\\
+$q$ & number of equal steps along the segment & \hyperref[sec:deform]{\S\ref*{sec:deform}} & \hyperref[n:q]{p.~\pageref*{n:q}}\\
+$B$, $b_{i,t}$, $\eta$, $t$, $z$ & unit ball, local rotation of the coordinates $i$, $i+1$, its cut-off, angle parameter and point & \hyperref[sec:step]{\S\ref*{sec:step}} & \hyperref[n:bit]{p.~\pageref*{n:bit}}\\
+$A$, $\Delta_j(A)$, $\Delta_i$ & matrix and its leading principal minor of size $j$ or $i$ & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:Dj]{p.~\pageref*{n:Dj}}\\
+$Q$, $Q_*$ & mean logarithmic loss of the rotation and its value at $t=1$ & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:Q]{p.~\pageref*{n:Q}}\\
+$L$, $\mathcal G_A$, $A_{11}$, $A_{12}$, $A_{21}$, $A_{22}$ & slope of a plane, its graph transform and the blocks of $A$ & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:G]{p.~\pageref*{n:G}}\\
+$\epsilon$, $\beta$ & error tolerance and incoming slope bound & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:eps]{p.~\pageref*{n:eps}}\\
+$N$ & height of the tower & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:N]{p.~\pageref*{n:N}}\\
+$|v|_x$, $|\cdot|_0$, $p$ & adapted norm on each line, starting norm, averaging time & \hyperref[sec:step]{\S\ref*{sec:step}} & \hyperref[n:norm]{p.~\pageref*{n:norm}}\\
+$\chi_i$, $\chi_{i+1}$, $\lambda_i$ & one-step logarithmic expansion in the adapted norm and the Lyapunov exponent & \hyperref[sec:tower]{\S\ref*{sec:tower}} & \hyperref[n:chi]{p.~\pageref*{n:chi}}\\
+$V$, $\rho$ & set where both gaps are large; least pointwise gap & \hyperref[sec:tower]{\S\ref*{sec:tower}} & \hyperref[n:V]{p.~\pageref*{n:V}}\\
+$U$ & open base of the tower & \hyperref[sec:tower]{\S\ref*{sec:tower}} & \hyperref[n:U]{p.~\pageref*{n:U}}\\
+$w_i$, $w_1$, $w_2$, $b_i$ & target and actual mass of the chart family $i$ & \hyperref[sec:tower]{\S\ref*{sec:tower}} & \hyperref[n:wi]{p.~\pageref*{n:wi}}\\
+$b_t$, $g_t$, $t_1$, $t_2$ & perturbation on the charts, perturbed map $f\circ b_t$, its two parameters & \hyperref[sec:tower]{\S\ref*{sec:tower}} & \hyperref[n:bt]{p.~\pageref*{n:bt}}\\
+$F_j$, $D_j$ & sums of the old lines before and after the cut $j$ & \hyperref[sec:step]{\S\ref*{sec:step}} & \hyperref[n:Fj]{p.~\pageref*{n:Fj}}\\
+$n$, $e^{-\rho}$ & number of steps, contraction factor per step & \hyperref[sec:cones]{\S\ref*{sec:cones}} & \hyperref[n:Fhat]{p.~\pageref*{n:Fhat}}\\
+$\widehat F_j$, $C\tau^n$, $\tau$, $\tau^n$ & new invariant fast space, bound for the differences and its rate & \hyperref[sec:cones]{\S\ref*{sec:cones}} & \hyperref[n:lim]{p.~\pageref*{n:lim}}\\
+$C'\tau^n$, $C''\tau^n$, $Z$, $g^n$ & constants and rate of the block estimate; a tangent vector to the Grassmannian & \hyperref[sec:cones]{\S\ref*{sec:cones}} & \hyperref[n:tau]{p.~\pageref*{n:tau}}\\
+$Y$, $B$, $D$, $A^{-1}$ & complementary graph and the blocks of the triangular cocycle & \hyperref[sec:cones]{\S\ref*{sec:cones}} & \hyperref[n:Y]{p.~\pageref*{n:Y}}\\
+$t_j$, $t^*$ & parameter of the cut $j$ and the solving parameter & \hyperref[sec:step]{\S\ref*{sec:step}} & \hyperref[n:tj]{p.~\pageref*{n:tj}}\\
+$G^t$, $E_G^u$, $E_G^s$, $E_G^0$ & volume-preserving Anosov flow, its strong lines and flow line & \hyperref[sec:classes]{\S\ref*{sec:classes}} & \hyperref[n:flow]{p.~\pageref*{n:flow}}\\
+transverse $h$, $h$ & diffeomorphism satisfying the two transversality conditions & \hyperref[sec:classes]{\S\ref*{sec:classes}} & \hyperref[n:trans]{p.~\pageref*{n:trans}}\\
+$f_T$, $G^T$, $T$, $\pi_1$ & composition $G^T\circ h\circ G^T$, its time parameter, fundamental group & \hyperref[sec:classes]{\S\ref*{sec:classes}} & \hyperref[n:fT]{p.~\pageref*{n:fT}}\\
+$b$, $C$, $C^{-1}$, $e^{bT}$, $e^{-bT}$, $e^{2bT}$ & exponential rate and constant of the flow & \hyperref[sec:classes]{\S\ref*{sec:classes}} & \hyperref[n:rate]{p.~\pageref*{n:rate}}\\
+$\psi$, $T\psi$, $r$, $r'$ & surface diffeomorphism, its normalized derivative lift, two hyperbolic metrics & \hyperref[sec:classes]{\S\ref*{sec:classes}} & \hyperref[n:Tpsi]{p.~\pageref*{n:Tpsi}}\\
+$k$ & volume-preserving map isotopic to the identity & \hyperref[sec:classes]{\S\ref*{sec:classes}} & \hyperref[n:k]{p.~\pageref*{n:k}}\\
+$f_0$, $q$, $k$ & starting map on a hyperbolic three-manifold, the order of its mapping class, a power index & \hyperref[sec:classes]{\S\ref*{sec:classes}} & \hyperref[n:f0]{p.~\pageref*{n:f0}}\\
+$\mathrm{id}$ & identity map & \hyperref[sec:classes]{\S\ref*{sec:classes}} & \hyperref[n:id]{p.~\pageref*{n:id}}\\
+$\eta$, $\lambda_2$ & tolerance of the horseshoe and the center exponent & \hyperref[sec:sets]{\S\ref*{sec:sets}} & \hyperref[n:eta]{p.~\pageref*{n:eta}}\\
+$R$ & large constant fixing the two intermediate spectra & \hyperref[sec:sets]{\S\ref*{sec:sets}} & \hyperref[n:R]{p.~\pageref*{n:R}}\\
+$a(x)$, $u$, $e^{u(x)}$, $c$ & logarithm of the center stretch, transfer function of a change of norm, constant & \hyperref[sec:sets]{\S\ref*{sec:sets}} & \hyperref[n:ax]{p.~\pageref*{n:ax}}\\
+$E^{\cs}$, $E^{\cu}$, $\cs$, $\cu$, $\mathcal B$ & center-stable and center-unstable planes; points with several complete center curves & \hyperref[sec:branch]{\S\ref*{sec:branch}} & \hyperref[n:curves]{p.~\pageref*{n:curves}}\\
+$\mathcal W^{\cs}$, $\mathcal W^{\cu}$ & branching foliations; their leaves are called sheets & \hyperref[sec:branch]{\S\ref*{sec:branch}} & \hyperref[n:W]{p.~\pageref*{n:W}}\\
+$L$ & a sheet through a given point & \hyperref[sec:nofol]{\S\ref*{sec:nofol}} & \hyperref[n:L]{p.~\pageref*{n:L}}\\
+$L_1$, $L_2$, $L_i$, $c$, $c_0$ & sheets of one family, the chosen center trajectory through $x$ and a short arc of it & \hyperref[sec:nofol]{\S\ref*{sec:nofol}} & \hyperref[n:L12]{p.~\pageref*{n:L12}}\\
+$L_1$, $L_2$ & two distinct sheets through a point, in the covering argument & \hyperref[sec:branch]{\S\ref*{sec:branch}} & \hyperref[n:Ld]{p.~\pageref*{n:Ld}}\\
+$U_1$, $U_2$, $U$ & center-unstable sheets through a point of $\mathcal B$ & \hyperref[sec:size]{\S\ref*{sec:size}} & \hyperref[n:U12]{p.~\pageref*{n:U12}}\\
+$p$ & first departure point of two center curves & \hyperref[sec:size]{\S\ref*{sec:size}} & \hyperref[n:p]{p.~\pageref*{n:p}}\\
+$y$ & point of the first curve beyond the departure & \hyperref[sec:size]{\S\ref*{sec:size}} & \hyperref[n:y]{p.~\pageref*{n:y}}\\
+$\nu$, $\lambda_c(\nu)$ & invariant measure and its center exponent & \hyperref[sec:entropy]{\S\ref*{sec:entropy}} & \hyperref[n:lc]{p.~\pageref*{n:lc}}\\
+$b$, $h_\nu$, $B_n(x,r)$, $r$, $C$, $n_0$ & larger of $0$ and $\lambda_c(\nu)$, entropy of $\nu$, dynamical ball, its radius and the uniform constants & \hyperref[sec:entropy]{\S\ref*{sec:entropy}} & \hyperref[n:Bn]{p.~\pageref*{n:Bn}}\\
+$I$, $z(x)$, $d$ & center transversal, stable projection to it, small distance & \hyperref[sec:entropy]{\S\ref*{sec:entropy}} & \hyperref[n:I]{p.~\pageref*{n:I}}\\
+$\kappa$ & small length factor on the transversal & \hyperref[sec:entropy]{\S\ref*{sec:entropy}} & \hyperref[n:kappa]{p.~\pageref*{n:kappa}}\\
+$O(\cdot)$ & bounded by a constant multiple & \hyperref[sec:entropy]{\S\ref*{sec:entropy}} & \hyperref[n:O]{p.~\pageref*{n:O}}\\
+\bottomrule
+\end{longtable}
+}
+\end{document}
