@@ -8,4 +8,4 @@ On the unit tangent bundle of a closed oriented hyperbolic surface, each isotopy
 
 Paper: [lyapunov-spectra-partially-hyperbolic.pdf](lyapunov-spectra-partially-hyperbolic.pdf)
 
-DOI: [10.5281/zenodo.25731757](https://doi.org/10.5281/zenodo.25731757)
+DOI: [10.5281/zenodo.25732557](https://doi.org/10.5281/zenodo.25732557)
